@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MáquinasMax</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <span class="logo">MáquinasMax</span>
+      <input id="search-input" type="text" placeholder="Buscar máquinas, marcas..." />
+      <div class="header-icons">
+        <a href="#" id="btn-buscar" title="Buscar">🔍</a>
+        <a href="#">🛒</a>
+        <a href="#" id="btn-perfil">👤</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- CATEGORIAS -->
+  <nav class="categorias">
+    <a href="#" class="ativo" data-cat="todos">Todos</a>
+    <a href="#" data-cat="caminhao">Caminhão</a>
+    <a href="#" data-cat="carreta">Carretas</a>
+    <a href="#" data-cat="motorhome">Motorhomes</a>
+    <a href="#" data-cat="reboque">Reboque</a>
+    <a href="#" data-cat="trator">Tratores</a>
+    <a href="#" data-cat="escavadeira">Escavadeiras</a>
+    <a href="#" data-cat="onibus">Ônibus</a>
+  </nav>
+
+  <!-- ANÚNCIOS -->
+  <main>
+    <h2 class="titulo-secao">Anúncios Recentes</h2>
+    <div class="grid">
+
+      <!-- 1 -->
+      <a href="venda.html?id=1" class="card" data-categoria="caminhao">
+        <div class="card-tag venda">Venda</div>
+        <div class="card-img"><img src="img/image.webp" alt="Betoneira Toyama 400L" /></div>
+        <div class="card-info">
+          <p class="card-nome">Betoneira Toyama 400L</p>
+          <p class="card-vendedor">"Nome_Dono"</p>
+          <p class="card-preco">R$ 8.500</p>
+          <div class="estrelas">★★★★☆</div>
+        </div>
+      </a>
+
+      <!-- 2 -->
+      <a href="venda.html?id=2" class="card" data-categoria="trator">
+        <div class="card-tag aluguel">Aluguel</div>
+        <div class="card-img"><img src="img/Trator JD 5078E.jpg" alt="Trator JD 5078E" /></div>
+        <div class="card-info">
+          <p class="card-nome">Trator JD 5078E</p>
+          <p class="card-vendedor">"Nome_Dono"</p>
+          <p class="card-preco">R$ 1.000 <span>/dia</span></p>
+          <div class="estrelas">★★★★☆</div>
+        </div>
+      </a>
+
+      <!-- 3 -->
+      <a href="venda.html?id=3" class="card" data-categoria="escavadeira">
+        <div class="card-tag venda">Venda</div>
+        <div class="card-img"><img src="img/Escavadeira CAT 320.jpg" alt="Escavadeira CAT 320" /></div>
+        <div class="card-info">
+          <p class="card-nome">Escavadeira CAT 320</p>
+          <p class="card-vendedor">"Nome_Dono"</p>
+          <p class="card-preco">R$ 850.000</p>
+          <div class="estrelas">★★★★★</div>
+        </div>
+      </a>
+
+      <!-- 4 -->
+      <a href="venda.html?id=4" class="card" data-categoria="caminhao">
+        <div class="card-tag aluguel">Aluguel</div>
+        <div class="card-img"><img src="img/Guindaste Liebherr LTM.jpg" alt="Guindaste Liebherr LTM" /></div>
+        <div class="card-info">
+          <p class="card-nome">Guindaste Liebherr LTM</p>
+          <p class="card-vendedor">"Nome_Dono"</p>
+          <p class="card-preco">R$ 4.200 <span>/dia</span></p>
+          <div class="estrelas">★★★★☆</div>
+        </div>
+      </a>
+
+      <!-- 5 -->
+      <a href="venda.html?id=5" class="card" data-categoria="escavadeira">
+        <div class="card-tag venda">Venda</div>
+        <div class="card-img"><img src="img/Retroescavadeira Case 580N.webp" alt="Retroescavadeira Case 580N" /></div>
+        <div class="card-info">
+          <p class="card-nome">Retroescavadeira Case 580N</p>
+          <p class="card-vendedor">"Nome_Dono"</p>
+          <p class="card-preco">R$ 220.000</p>
+          <div class="estrelas">★★★★☆</div>
+        </div>
+      </a>
+
+      <!-- 6 -->
+      <a href="venda.html?id=6" class="card" data-categoria="caminhao">
+        <div class="card-tag aluguel">Aluguel</div>
+        <div class="card-img"><img src="img/images.jpg" alt="Caminhão Betoneira MB 2428" /></div>
+        <div class="card-info">
+          <p class="card-nome">Caminhão Betoneira MB 2428</p>
+          <p class="card-vendedor">"Nome_Dono"</p>
+          <p class="card-preco">R$ 900 <span>/dia</span></p>
+          <div class="estrelas">★★★★★</div>
+        </div>
+      </a>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 MáquinasMax — Compra, Venda e Aluguel de Máquinas Pesadas</p>
+  </footer>
+
+  <!-- MENU PERFIL (drawer lateral) -->
+  <div id="overlay" onclick="fecharMenu()"></div>
+  <aside id="menu-perfil">
+    <button id="btn-fechar" onclick="fecharMenu()">✕</button>
+    <nav class="menu-links">
+      <a href="#">CADASTRE-SE</a>
+      <a href="#">ENTRAR</a>
+      <a href="#">QUERO CONTRIBUIR</a>
+      <a href="#">MINHAS LOCAÇÕES</a>
+    </nav>
+    <span class="menu-rodape">@MáquinasMax</span>
+  </aside>
+
+  <style>
+    /* Overlay escuro */
+    #overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.35);
+      z-index: 100;
+    }
+    #overlay.ativo { display: block; }
+
+    /* Drawer */
+    #menu-perfil {
+      position: fixed;
+      top: 0; right: 0;
+      width: 260px;
+      height: 100%;
+      background: #fff;
+      z-index: 101;
+      display: flex;
+      flex-direction: column;
+      padding: 24px 28px;
+      transform: translateX(100%);
+      transition: transform 0.28s cubic-bezier(.4,0,.2,1);
+      box-shadow: -4px 0 20px rgba(0,0,0,0.12);
+    }
+    #menu-perfil.ativo { transform: translateX(0); }
+
+    /* Botão fechar */
+    #btn-fechar {
+      align-self: flex-end;
+      background: none;
+      border: none;
+      font-size: 20px;
+      cursor: pointer;
+      color: #555;
+      margin-bottom: 32px;
+      padding: 0;
+    }
+    #btn-fechar:hover { color: #F7931E; }
+
+    /* Links do menu */
+    .menu-links {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .menu-links a {
+      font-size: 15px;
+      font-weight: 700;
+      color: #222;
+      padding: 14px 0;
+      border-bottom: 1px solid #f0f0f0;
+      letter-spacing: 0.04em;
+      transition: color 0.15s;
+    }
+    .menu-links a:hover { color: #F7931E; }
+
+    /* Rodapé */
+    .menu-rodape {
+      margin-top: auto;
+      font-size: 12px;
+      color: #bbb;
+    }
+  </style>
+
+  <script>
+    // ── Menu de perfil ──
+    const menuPerfil = document.getElementById('menu-perfil');
+    const overlay    = document.getElementById('overlay');
+    const btnPerfil  = document.getElementById('btn-perfil');
+
+    function abrirMenu() {
+      menuPerfil.classList.add('ativo');
+      overlay.classList.add('ativo');
+      document.body.style.overflow = 'hidden';
+    }
+    function fecharMenu() {
+      menuPerfil.classList.remove('ativo');
+      overlay.classList.remove('ativo');
+      document.body.style.overflow = '';
+    }
+
+    btnPerfil.addEventListener('click', e => {
+      e.preventDefault();
+      abrirMenu();
+    });
+
+    // ── Filtro por categoria ──
+    let categoriaAtiva = 'todos';
+    const navLinks = document.querySelectorAll('.categorias a');
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        categoriaAtiva = link.dataset.cat;
+
+        // Marca o ativo
+        navLinks.forEach(l => l.classList.remove('ativo'));
+        link.classList.add('ativo');
+
+        // Reseta busca
+        input.value = '';
+        titulo.textContent = categoriaAtiva === 'todos'
+          ? 'Anúncios Recentes'
+          : link.textContent;
+
+        filtrarCards();
+      });
+    });
+
+    function filtrarCards() {
+      let visiveis = 0;
+      cards.forEach(card => {
+        const cat   = card.dataset.categoria;
+        const mostra = categoriaAtiva === 'todos' || cat === categoriaAtiva;
+        card.style.display = mostra ? '' : 'none';
+        if (mostra) visiveis++;
+      });
+      semResultado.style.display = visiveis === 0 ? 'block' : 'none';
+    }
+
+    // ── Busca ──
+    const input    = document.getElementById('search-input');
+    const btnBusca = document.getElementById('btn-buscar');
+    const cards    = document.querySelectorAll('.card');
+    const titulo   = document.querySelector('.titulo-secao');
+
+    // Cria mensagem de "nenhum resultado"
+    const semResultado = document.createElement('p');
+    semResultado.id = 'sem-resultado';
+    semResultado.style.cssText = 'display:none; grid-column:1/-1; text-align:center; color:#888; font-size:15px; padding:40px 0;';
+    semResultado.textContent = 'Nenhum resultado encontrado.';
+    document.querySelector('.grid').appendChild(semResultado);
+
+    function buscar() {
+      const termo = input.value.trim().toLowerCase();
+      let visiveis = 0;
+
+      cards.forEach(card => {
+        const nome = card.querySelector('.card-nome').textContent.toLowerCase();
+        const tag  = card.querySelector('.card-tag').textContent.toLowerCase();
+        const cat  = card.dataset.categoria;
+        const catOk  = categoriaAtiva === 'todos' || cat === categoriaAtiva;
+        const termoOk = !termo || nome.includes(termo) || tag.includes(termo);
+        const mostra  = catOk && termoOk;
+        card.style.display = mostra ? '' : 'none';
+        if (mostra) visiveis++;
+      });
+
+      semResultado.style.display = visiveis === 0 ? 'block' : 'none';
+      titulo.textContent = termo
+        ? `Resultados para "${input.value.trim()}" (${visiveis})`
+        : (categoriaAtiva === 'todos' ? 'Anúncios Recentes' : document.querySelector('.categorias a.ativo').textContent);
+    }
+
+    // Clique na lupa
+    btnBusca.addEventListener('click', e => {
+      e.preventDefault();
+      buscar();
+    });
+
+    // Enter no campo
+    input.addEventListener('keydown', e => {
+      if (e.key === 'Enter') buscar();
+    });
+
+    // Limpa busca se o campo ficar vazio
+    input.addEventListener('input', () => {
+      if (input.value === '') buscar();
+    });
+  </script>
+
+</body>
+</html>

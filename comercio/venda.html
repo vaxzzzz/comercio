@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MáquinasMax - Produto</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Página de detalhe ── */
+    main.detalhe {
+      max-width: 1100px;
+      margin: 30px auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* ── Esquerda ── */
+    .detalhe-esquerda img {
+      width: 100%;
+      border-radius: 10px;
+      object-fit: cover;
+      max-height: 420px;
+      display: block;
+    }
+
+    #desc-produto {
+      margin-top: 12px;
+      font-size: 14px;
+      color: #555;
+      line-height: 1.6;
+    }
+
+    /* ── Direita ── */
+    .detalhe-direita {
+      border: 1px solid #e0e0e0;
+      border-radius: 10px;
+      background: #fff;
+      overflow: hidden;
+    }
+
+    .direita-topo {
+      background: #f0f0f0;
+      padding: 18px 20px;
+    }
+
+    #nome-produto {
+      font-size: 18px;
+      font-weight: 700;
+      color: #222;
+      margin-bottom: 4px;
+    }
+
+    #vendedor-produto {
+      font-size: 13px;
+      color: #666;
+    }
+
+    /* ── Pagamento ── */
+    .pagamento {
+      padding: 16px 20px;
+      border-top: 1px solid #e0e0e0;
+    }
+
+    .pagamento-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: #999;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .pagamento-icons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .pay-badge {
+      height: 24px;
+      padding: 0 8px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+
+    .pay-visa       { background: #1A1F71; color: #fff; font-style: italic; font-size: 13px; }
+    .pay-master     { background: #EB001B; color: #fff; }
+    .pay-amex       { background: #2E77BC; color: #fff; }
+    .pay-diners     { background: #fff; color: #004A97; border: 1px solid #004A97; }
+    .pay-elo        { background: #FFD600; color: #000; }
+    .pay-boleto     { background: #444; color: #fff; }
+    .pay-pix        { background: #32BCAD; color: #fff; }
+
+    /* ── Estrelas ── */
+    .estrelas-detalhe {
+      padding: 14px 20px;
+      border-top: 1px solid #e0e0e0;
+      color: #F7931E;
+      font-size: 22px;
+      letter-spacing: 3px;
+    }
+
+    /* ── Preço ── */
+    .preco-detalhe {
+      padding: 10px 20px 14px;
+      border-top: 1px solid #e0e0e0;
+    }
+
+    #preco-produto {
+      font-size: 28px;
+      font-weight: 700;
+      color: #222;
+    }
+
+    #tipo-produto {
+      font-size: 12px;
+      color: #888;
+      margin-top: 2px;
+    }
+
+    /* ── Botões ── */
+    .botoes {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .btn-chat,
+    .btn-pagar {
+      width: 100%;
+      padding: 16px;
+      font-size: 15px;
+      font-weight: 700;
+      font-family: 'Inter', sans-serif;
+      border: none;
+      cursor: pointer;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: filter 0.15s;
+    }
+
+    .btn-chat {
+      background: #d0d0d0;
+      color: #333;
+      border-top: 1px solid #e0e0e0;
+    }
+
+    .btn-pagar {
+      background: #b0b0b0;
+      color: #222;
+      border-top: 1px solid #ccc;
+    }
+
+    .btn-chat:hover  { filter: brightness(0.93); }
+    .btn-pagar:hover { filter: brightness(0.9); }
+
+    /* ── Responsivo ── */
+    @media (max-width: 768px) {
+      main.detalhe {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <span class="logo">MáquinasMax</span>
+      <input type="text" placeholder="Buscar máquinas, marcas..." />
+      <div class="header-icons">
+        <a href="#">🔍</a>
+        <a href="#">🛒</a>
+        <a href="#">👤</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- CATEGORIAS -->
+  <nav class="categorias">
+    <a href="index.html" class="ativo">Todos</a>
+    <a href="#">Caminhão</a>
+    <a href="#">Carretas</a>
+    <a href="#">Motorhomes</a>
+    <a href="#">Reboque</a>
+    <a href="#">Tratores</a>
+    <a href="#">Escavadeiras</a>
+    <a href="#">Ônibus</a>
+  </nav>
+
+  <!-- DETALHE -->
+  <main class="detalhe">
+
+    <!-- Esquerda: imagem + descrição -->
+    <div class="detalhe-esquerda">
+      <img id="img-produto" src="" alt="" />
+      <p id="desc-produto"></p>
+    </div>
+
+    <!-- Direita: painel de compra -->
+    <div class="detalhe-direita">
+
+      <!-- Nome + vendedor -->
+      <div class="direita-topo">
+        <h2 id="nome-produto"></h2>
+        <p id="vendedor-produto">"Nome_Dono"</p>
+      </div>
+
+      <!-- Formas de pagamento -->
+      <div class="pagamento">
+        <p class="pagamento-label">Formas de Pagamento</p>
+        <div class="pagamento-icons">
+          <span class="pay-badge pay-visa">VISA</span>
+          <span class="pay-badge pay-master">MasterCard</span>
+          <span class="pay-badge pay-amex">AmEx</span>
+          <span class="pay-badge pay-diners">Diners</span>
+          <span class="pay-badge pay-elo">Elo</span>
+          <span class="pay-badge pay-boleto">Boleto</span>
+          <span class="pay-badge pay-pix">PIX</span>
+        </div>
+      </div>
+
+      <!-- Estrelas -->
+      <div class="estrelas-detalhe" id="estrelas-produto">★★★★☆</div>
+
+      <!-- Preço -->
+      <div class="preco-detalhe">
+        <p id="preco-produto"></p>
+        <p id="tipo-produto"></p>
+      </div>
+
+      <!-- Botões -->
+      <div class="botoes">
+        <button class="btn-chat" onclick="alert('Abrindo chat...')">CHAT</button>
+        <button class="btn-pagar" onclick="alert('Redirecionando para pagamento...')">PAGAR</button>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 MáquinasMax — Compra, Venda e Aluguel de Máquinas Pesadas</p>
+  </footer>
+
+  <script>
+    const produtos = [
+      {
+        id: 1,
+        nome: "Betoneira Toyama 400L",
+        preco: "R$ 8.500",
+        tipo: "Venda",
+        imagem: "img/image.webp",
+        descricao: "Betoneira com capacidade de 400 litros, motor a gasolina.",
+        estrelas: "★★★★☆"
+      },
+      {
+        id: 2,
+        nome: "Trator JD 5078E",
+        preco: "R$ 1.000/dia",
+        tipo: "Aluguel",
+        imagem: "img/Trator JD 5078E.jpg",
+        descricao: "Trator John Deere 78cv, ideal para lavoura.",
+        estrelas: "★★★★☆"
+      },
+      {
+        id: 3,
+        nome: "Escavadeira CAT 320",
+        preco: "R$ 850.000",
+        tipo: "Venda",
+        imagem: "img/Escavadeira CAT 320.jpg",
+        descricao: "Escavadeira Caterpillar 320, excelente estado.",
+        estrelas: "★★★★★"
+      },
+      {
+        id: 4,
+        nome: "Guindaste Liebherr LTM",
+        preco: "R$ 4.200/dia",
+        tipo: "Aluguel",
+        imagem: "img/Guindaste Liebherr LTM.jpg",
+        descricao: "Guindaste telescópico de alto desempenho.",
+        estrelas: "★★★★☆"
+      },
+      {
+        id: 5,
+        nome: "Retroescavadeira Case 580N",
+        preco: "R$ 220.000",
+        tipo: "Venda",
+        imagem: "img/Retroescavadeira Case 580N.webp",
+        descricao: "Retroescavadeira Case com cabine fechada.",
+        estrelas: "★★★★☆"
+      },
+      {
+        id: 6,
+        nome: "Caminhão Betoneira MB 2428",
+        preco: "R$ 900/dia",
+        tipo: "Aluguel",
+        imagem: "img/images.jpg",
+        descricao: "Caminhão betoneira Mercedes-Benz, capacidade 8m³.",
+        estrelas: "★★★★★"
+      }
+    ];
+
+    const params  = new URLSearchParams(window.location.search);
+    const id      = Number(params.get("id"));
+    const produto = produtos.find(p => p.id === id) || produtos[0];
+
+    document.getElementById("img-produto").src          = produto.imagem;
+    document.getElementById("img-produto").alt          = produto.nome;
+    document.getElementById("nome-produto").textContent = produto.nome;
+    document.getElementById("tipo-produto").textContent = produto.tipo;
+    document.getElementById("preco-produto").textContent= produto.preco;
+    document.getElementById("desc-produto").textContent = produto.descricao;
+    document.getElementById("estrelas-produto").textContent = produto.estrelas;
+    document.title = "MáquinasMax - " + produto.nome;
+  </script>
+
+</body>
+</html>
